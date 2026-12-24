@@ -2,7 +2,7 @@ const projects = [
   {
     title: "Martial arts assistant",
     desc: "A real-time awareness system for training. Cameras around the room use computer vision to track movement and anticipate incoming strikes. The system then sends directional audio cues through my AirPods, so I know where an attack is coming from, even from behind. My Apple Watch's motion sensors analyze punch form. Testing starts with swinging targets while blindfolded before moving to live punches.",
-    tags: ["Computer vision", "Spatial audio", "Apple Watch", "In progress"],
+    tags: ["Computer Vision", "Spatial Audio", "Apple Watch", "In Progress"],
     type: "ai",
   },
   {
@@ -20,13 +20,13 @@ const projects = [
   {
     title: "Drawing tracker",
     desc: "Draw on plain paper while wearing an Apple Watch, and the drawing appears on my Mac. The watch's motion data is converted into strokes.",
-    tags: ["Apple Watch", "ML", "In progress"],
+    tags: ["Apple Watch", "ML", "In Progress"],
     type: "ai",
   },
   {
     title: "Lupus flare wearable",
     desc: "A necklace meant to catch lupus flare-ups early. It reads ECG, motion, pulse and skin temperature, and an ML model looks for warning signs in the data.",
-    tags: ["Sensors", "ML", "In progress"],
+    tags: ["Sensors", "ML", "In Progress"],
     type: "hardware",
   },
   {
@@ -56,7 +56,7 @@ const projects = [
   {
     title: "DeskBot",
     desc: "A small desk robot that uses my old Apple Watch as its face. I designed the case in Onshape and am writing the watch app in Xcode.",
-    tags: ["Onshape", "Xcode", "In progress"],
+    tags: ["Onshape", "Xcode", "In Progress"],
     type: "hardware",
   },
   {
@@ -80,7 +80,7 @@ const projects = [
   {
     title: "Game with friends",
     desc: "A 3D RPG I'm building with friends. I draw the scene art in Illustrator, and we plan to publish it once it's done. It's still in progress, so no spoilers yet.",
-    tags: ["3D", "RPG", "Illustrator", "In progress"],
+    tags: ["3D", "RPG", "Illustrator", "In Progress"],
     type: "software",
   },
 ];

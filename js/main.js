@@ -15,7 +15,7 @@
     else delete root.dataset.theme;
     const btn = $("mode");
     btn.setAttribute("aria-pressed", dark);
-    btn.querySelector("span").textContent = dark ? "light" : "dark";
+    btn.querySelector("span").textContent = dark ? "Light" : "Dark";
     try {
       if (dark) localStorage.removeItem("theme");
       else localStorage.setItem("theme", "light");
@@ -170,14 +170,14 @@
     };
     try {
       navigator.clipboard.writeText("vebhav.vnt@gmail.com").then(done, () => {
-        lbl.textContent = "select it above";
+        lbl.textContent = "Select It Above";
       });
     } catch (e) {
-      lbl.textContent = "select it above";
+      lbl.textContent = "Select It Above";
     }
   };
-  $("cp").addEventListener("click", () => copy($("cpl"), "copied"));
-  $("cp2").addEventListener("click", () => copy($("cpl2"), "copied ✓"));
+  $("cp").addEventListener("click", () => copy($("cpl"), "Copied"));
+  $("cp2").addEventListener("click", () => copy($("cpl2"), "Copied ✓"));
 
   // scroll ruler
   const rf = $("rf"),
@@ -430,14 +430,14 @@
         x.fillStyle = `rgba(${C.text},.85)`;
         x.font = `${Math.max(12, 14 * s)}px "DotGothic16"`;
         x.textAlign = "center";
-        x.fillText("off the clock →", Math.min(g2x, Wd - 70), g2y - r2 * 1.12 - 6 * (1 - tag));
+        x.fillText("Off The Clock →", Math.min(g2x, Wd - 70), g2y - r2 * 1.12 - 6 * (1 - tag));
       }
       gear(g3x, g3y, r3, 16, (-a * 40) / 16 + ph(2.2, 16), `rgba(${C.gear},.4)`, 1.2);
       x.globalAlpha = 1;
       x.fillStyle = `rgba(${C.gear},.75)`;
       x.font = `${Math.max(11, 12 * s)}px "DotGothic16"`;
       x.textAlign = "center";
-      x.fillText(hov && hov.w === 0 ? "go →" : "pick", ox, oy + 4);
+      x.fillText(hov && hov.w === 0 ? "Go →" : "Pick", ox, oy + 4);
       x.globalAlpha = 1 - e;
       x.setLineDash([6, 6]);
       x.strokeStyle = `rgba(${C.text},.2)`;
@@ -562,15 +562,15 @@
   // screen time
   (() => {
     const shows = [
-      { title: "One Piece", tag: "anime · my #1", art: "sea" },
-      { title: "How I Met Your Mother", tag: "sitcom", art: "umbrella" },
-      { title: "Suits", tag: "legal drama", art: "city" },
-      { title: "Outer Banks", tag: "adventure", art: "sunset" },
-      { title: "Good American Family", tag: "drama", art: "house" },
-      { title: "Cobra Kai", tag: "martial arts", art: "belt" },
-      { title: "Stranger Things", tag: "sci-fi", art: "lights" },
+      { title: "One Piece", tag: "Anime · My #1", art: "sea" },
+      { title: "How I Met Your Mother", tag: "Sitcom", art: "umbrella" },
+      { title: "Suits", tag: "Legal Drama", art: "city" },
+      { title: "Outer Banks", tag: "Adventure", art: "sunset" },
+      { title: "Good American Family", tag: "Drama", art: "house" },
+      { title: "Cobra Kai", tag: "Martial Arts", art: "belt" },
+      { title: "Stranger Things", tag: "Sci-Fi", art: "lights" },
       { title: "Spider-Verse", tag: "Miles Morales", art: "comic" },
-      { title: "Star Wars", tag: "saga", art: "stars" },
+      { title: "Star Wars", tag: "Saga", art: "stars" },
     ];
     const screen = $("vt-screen");
     const noise = $("vt-noise");
@@ -834,7 +834,7 @@
         g.textAlign = "left";
       });
       $("globe-read").textContent =
-        `${moves.length} on the route · ${visited.length} visited · ${nextUp.length} next`;
+        `${moves.length} On The Route · ${visited.length} Visited · ${nextUp.length} Next`;
     }
     function frame() {
       if (size && $("v-logbook").classList.contains("on")) {
@@ -857,7 +857,7 @@
 
   // building-now cycle
   const cyc = $("cyc"),
-    B = ["martial arts assistant", "MediShare", "lupus wearable", "trash catcher"];
+    B = ["Martial Arts Assistant", "MediShare", "Lupus Wearable", "Trash Catcher"];
   let bi = 0;
   if (!still)
     setInterval(() => {
