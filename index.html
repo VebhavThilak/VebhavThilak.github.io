@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="en">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+  </script>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -105,6 +110,7 @@
             ><span>Contact</span></a
           >
         </nav>
+        <button class="mode" id="mode" aria-pressed="false"><i></i><span>dark</span></button>
       </div>
       <div class="ruler" aria-hidden="true"><i id="rf"></i></div>
       <div class="info m">

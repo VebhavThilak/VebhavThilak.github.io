@@ -8,6 +8,39 @@
   --bg2: rgba(255, 255, 255, 0.55);
   --acc: #2b4a7a;
   --sun: linear-gradient(90deg, #1b1b1b, #2b4a7a);
+  --page: linear-gradient(165deg, #f4f2eb 0%, #ebe8de 60%, #dfdbd0 100%);
+  --bar: rgba(243, 241, 234, 0.82);
+  --paper: #efece4;
+  --gear: 43, 74, 122;
+  --text: 31, 31, 29;
+  --glow: rgba(43, 74, 122, 0.1);
+  --scan: rgba(0, 0, 0, 0.028);
+  --glitch-a: #2bb8ff;
+  --glitch-b: #ff3b3b;
+  --blend: multiply;
+  --dots: transparent;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f4f1f1;
+  --mut: #9a8f98;
+  --soft: #d6ccd2;
+  --line: rgba(255, 255, 255, 0.1);
+  --line2: rgba(255, 255, 255, 0.2);
+  --bg2: rgba(255, 255, 255, 0.04);
+  --acc: #ff2a3c;
+  --sun: linear-gradient(90deg, #ff2a3c, #c23cff);
+  --page: linear-gradient(165deg, #0c0a0f 0%, #120c14 55%, #1a0a12 100%);
+  --bar: rgba(12, 10, 15, 0.82);
+  --paper: #0c0a0f;
+  --gear: 255, 42, 60;
+  --text: 244, 241, 241;
+  --glow: rgba(194, 60, 255, 0.16);
+  --scan: rgba(255, 255, 255, 0.025);
+  --glitch-a: #3a7bff;
+  --glitch-b: #ff2a3c;
+  --blend: screen;
+  --dots: rgba(255, 42, 60, 0.13);
 }
 * {
   box-sizing: border-box;
@@ -15,7 +48,8 @@
 }
 body {
   margin: 0;
-  background: linear-gradient(165deg, #f4f2eb 0%, #ebe8de 60%, #dfdbd0 100%) fixed;
+  background: var(--page) fixed;
+  transition: color 0.3s;
   color: var(--ink);
   font:
     16px/1.6 Inter,
@@ -96,7 +130,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 12;
-  background: rgba(243, 241, 234, 0.82);
+  background: var(--bar);
   backdrop-filter: blur(10px);
 }
 .top .wrap {
@@ -106,6 +140,45 @@ button {
   min-height: 64px;
   flex-wrap: wrap;
   padding-block: 10px;
+}
+.mode {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  font:
+    400 13px "DotGothic16",
+    monospace;
+  color: var(--soft);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.mode:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+.mode:focus-visible {
+  outline: 1px dashed var(--acc);
+  outline-offset: 3px;
+}
+.mode i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset -3px -1px 0 0 var(--paper);
+}
+[data-theme="dark"] .mode i {
+  background: var(--acc);
+  box-shadow: 0 0 0 2px rgba(255, 42, 60, 0.25);
+}
+[data-theme="dark"] .rs img {
+  opacity: 0.94;
 }
 .logo {
   font: 400 22px "DotGothic16";
@@ -347,14 +420,16 @@ body.home-on .nav {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: radial-gradient(700px 420px at 78% 70%, rgba(43, 74, 122, 0.1), transparent 70%);
+  background:
+    radial-gradient(circle, var(--dots) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(700px 420px at 78% 70%, var(--glow), transparent 70%);
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.028) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px);
 }
 #g {
   position: absolute;
@@ -410,15 +485,15 @@ body.menu .hero .wrap a {
   position: absolute;
   inset: 0;
   -webkit-text-fill-color: currentColor;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--blend);
   opacity: 0.75;
 }
 .gl::before {
-  color: #2bb8ff;
+  color: var(--glitch-a);
   animation: g1 2s infinite steps(1);
 }
 .gl::after {
-  color: #ff3b3b;
+  color: var(--glitch-b);
   animation: g2 2.3s infinite steps(1);
 }
 .gl.burst,
@@ -582,7 +657,7 @@ body.menu .hero .wrap a {
   font:
     400 clamp(20px, 2.3vw, 30px)/1.15 "DotGothic16",
     sans-serif;
-  color: rgba(31, 31, 29, 0.38);
+  color: rgba(var(--text), 0.38);
   transition:
     color 0.25s,
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -606,7 +681,7 @@ body.menu .hero .wrap a {
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .idx button:hover {
-  color: rgba(31, 31, 29, 0.7);
+  color: rgba(var(--text), 0.7);
 }
 .idx button[aria-current="true"] {
   color: var(--ink);
@@ -633,7 +708,7 @@ body.menu .hero .wrap a {
   width: 300px;
   height: 300px;
   fill: none;
-  stroke: rgba(43, 74, 122, 0.22);
+  stroke: rgba(var(--gear), 0.22);
   stroke-width: 0.5;
   animation: spin 40s linear infinite;
   pointer-events: none;
@@ -648,7 +723,7 @@ body.menu .hero .wrap a {
     400 clamp(110px, 14vw, 190px)/0.8 "DotGothic16",
     sans-serif;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(43, 74, 122, 0.55);
+  -webkit-text-stroke: 1px rgba(var(--gear), 0.55);
   letter-spacing: -0.02em;
   margin-bottom: 22px;
 }

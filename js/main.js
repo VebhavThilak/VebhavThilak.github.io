@@ -2,6 +2,29 @@
   const $ = (id) => document.getElementById(id);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // theme
+  const root = document.documentElement;
+  const C = {};
+  const readColors = () => {
+    const cs = getComputedStyle(root);
+    C.gear = cs.getPropertyValue("--gear").trim();
+    C.text = cs.getPropertyValue("--text").trim();
+  };
+  const setTheme = (dark) => {
+    if (dark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+    const btn = $("mode");
+    btn.setAttribute("aria-pressed", dark);
+    btn.querySelector("span").textContent = dark ? "light" : "dark";
+    try {
+      if (dark) localStorage.setItem("theme", "dark");
+      else localStorage.removeItem("theme");
+    } catch (e) {}
+    readColors();
+  };
+  setTheme(root.dataset.theme === "dark");
+  $("mode").addEventListener("click", () => setTheme(root.dataset.theme !== "dark"));
+
   const card = ([h, p, s, k], ph) =>
     `<div class="card"${k ? ` data-k="${k}"` : ""}>${ph ? '<div class="ph m">photo</div>' : ""}<div class="b"><h3>${h}</h3><p>${p}</p><div class="spec m">${s.map((x) => `<span>${x}</span>`).join("")}</div></div></div>`;
   $("pg").innerHTML = projects
@@ -332,7 +355,7 @@
       const g3x = ox + (r1 + r3) * 0.93 * Math.cos(2.2),
         g3y = oy + (r1 + r3) * 0.93 * Math.sin(2.2);
       x.setLineDash([]);
-      gear(ox, oy, r1, 40, a, "rgba(43,74,122,.6)", 1.4);
+      gear(ox, oy, r1, 40, a, `rgba(${C.gear},.6)`, 1.4);
       const st = (Math.PI * 2) / 5;
       SEC.forEach(([lab], k) => {
         hv[k] += ((k === hov ? 1 : 0) - hv[k]) * 0.15;
@@ -346,14 +369,14 @@
         x.translate(cxk, cyk);
         x.scale(sc, sc);
         sector(0, 0, r1 * 0.24, r1 * 0.68, a + k * st + 0.035, a + (k + 1) * st - 0.035);
-        x.fillStyle = `rgba(43,74,122,${0.04 + h * 0.16})`;
+        x.fillStyle = `rgba(${C.gear},${0.04 + h * 0.16})`;
         x.fill();
-        x.strokeStyle = `rgba(43,74,122,${0.25 + h * 0.55})`;
+        x.strokeStyle = `rgba(${C.gear},${0.25 + h * 0.55})`;
         x.lineWidth = 1.2 + h;
         x.stroke();
         const lx = Math.cos(m) * r1 * 0.46,
           ly = Math.sin(m) * r1 * 0.46;
-        x.fillStyle = `rgba(31,31,29,${0.7 + h * 0.3})`;
+        x.fillStyle = `rgba(${C.text},${0.7 + h * 0.3})`;
         x.font = `${Math.max(12, (14 + h * 3) * s * 1.1)}px "DotGothic16"`;
         x.textAlign = "center";
         x.textBaseline = "middle";
@@ -362,16 +385,16 @@
       });
       x.textBaseline = "alphabetic";
       x.globalAlpha = 1 - e;
-      gear(g2x, g2y, r2, 24, (-a * 40) / 24 + ph(-0.5, 24), "rgba(43,74,122,.4)", 1.2);
-      gear(g3x, g3y, r3, 16, (-a * 40) / 16 + ph(2.2, 16), "rgba(43,74,122,.4)", 1.2);
+      gear(g2x, g2y, r2, 24, (-a * 40) / 24 + ph(-0.5, 24), `rgba(${C.gear},.4)`, 1.2);
+      gear(g3x, g3y, r3, 16, (-a * 40) / 16 + ph(2.2, 16), `rgba(${C.gear},.4)`, 1.2);
       x.globalAlpha = 1;
-      x.fillStyle = "rgba(43,74,122,.75)";
+      x.fillStyle = `rgba(${C.gear},.75)`;
       x.font = `${Math.max(11, 12 * s)}px "DotGothic16"`;
       x.textAlign = "center";
       x.fillText(hov >= 0 ? "go →" : "pick", ox, oy + 4);
       x.globalAlpha = 1 - e;
       x.setLineDash([6, 6]);
-      x.strokeStyle = "rgba(30,30,30,.2)";
+      x.strokeStyle = `rgba(${C.text},.2)`;
       x.lineWidth = 1;
       const dy = oy - r1 - 26 * s;
       x.beginPath();
@@ -379,14 +402,14 @@
       x.lineTo(ox - r1 * 0.05, dy);
       x.stroke();
       x.setLineDash([]);
-      x.fillStyle = "rgba(30,30,30,.45)";
+      x.fillStyle = `rgba(${C.text},.45)`;
       x.font = `${Math.max(12, 13 * s)}px "DotGothic16"`;
       x.textAlign = "left";
       x.fillText(`Ø ${(r1 * 2 * 0.26).toFixed(1)} mm`, ox - r1 * 1.05, dy - 8);
       x.globalAlpha = 1;
       if (e > 0.05) {
         x.globalAlpha = e;
-        x.fillStyle = "rgba(31,31,29,.55)";
+        x.fillStyle = `rgba(${C.text},.55)`;
         x.font = '13px "DotGothic16"';
         x.textAlign = "center";
         x.fillText("pick a section  ·  esc or click outside to close", Wd / 2, Ht - 40);
@@ -401,7 +424,7 @@
   const ov = document.createElement("div");
   ov.id = "ov";
   ov.innerHTML =
-    '<svg viewBox="-12 -12 24 24"><g fill="#efece4" stroke="#2b4a7a" stroke-width="2" vector-effect="non-scaling-stroke"><path d="' +
+    '<svg viewBox="-12 -12 24 24"><g style="fill:var(--paper);stroke:var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"><path d="' +
     (() => {
       let d = "";
       const n = 12;
