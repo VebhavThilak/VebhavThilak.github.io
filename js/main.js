@@ -17,8 +17,8 @@
     btn.setAttribute("aria-pressed", dark);
     btn.querySelector("span").textContent = dark ? "light" : "dark";
     try {
-      if (dark) localStorage.setItem("theme", "dark");
-      else localStorage.removeItem("theme");
+      if (dark) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", "light");
     } catch (e) {}
     readColors();
   };
@@ -133,7 +133,18 @@
   });
 
   // pages
-  const V = ["home", "projects", "research", "experience", "resume", "contact"];
+  const V = [
+    "home",
+    "projects",
+    "research",
+    "experience",
+    "resume",
+    "contact",
+    "nature",
+    "bookshelf",
+    "logbook",
+    "screentime",
+  ];
   function route() {
     let h = location.hash.slice(1);
     if (!V.includes(h)) h = "home";
@@ -244,7 +255,7 @@
     mx = (e.clientX - r.left) / r.width;
     my = (e.clientY - r.top) / r.height;
   });
-  function gear(cx, cy, r, n, rot, col, w) {
+  function gear(cx, cy, r, n, rot, col, w, spokes = 5) {
     const ri = r * 0.86;
     x.beginPath();
     for (let k = 0; k < n * 4; k++) {
@@ -259,8 +270,8 @@
     x.beginPath();
     x.arc(cx, cy, r * 0.22, 0, 7);
     x.stroke();
-    for (let k = 0; k < 5; k++) {
-      const q = rot + (k * Math.PI * 2) / 5;
+    for (let k = 0; k < spokes; k++) {
+      const q = rot + (k * Math.PI * 2) / spokes;
       x.beginPath();
       x.moveTo(cx + Math.cos(q) * r * 0.22, cy + Math.sin(q) * r * 0.22);
       x.lineTo(cx + Math.cos(q) * r * 0.7, cy + Math.sin(q) * r * 0.7);
@@ -282,43 +293,95 @@
     ["Resume", "#resume"],
     ["Contact", "#contact"],
   ];
+  const wheels = [{ items: SEC, x: 0, y: 0, r: 0, rot: 0, on: true, pop: SEC.map(() => 0) }];
   let Z = 0,
     zt = 0,
-    hov = -1,
-    hv = [0, 0, 0, 0, 0],
+    hov = null,
     spd = 1,
-    G0 = { ox: 0, oy: 0, r: 0 };
+    small = { x: 0, y: 0, r: 0, on: false },
+    overSmall = false,
+    tag = 0;
+  const onSmall = (px, py) => small.on && Math.hypot(px - small.x, py - small.y) < small.r;
   window.__m = 1;
-  function secAt(px, py) {
-    const dx = px - G0.ox,
-      dy = py - G0.oy,
-      d = Math.hypot(dx, dy);
-    if (d < G0.r * 0.22 || d > G0.r * 0.72) return -1;
-    let q = Math.atan2(dy, dx) - a;
-    q = ((q % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    return Math.floor(q / ((Math.PI * 2) / 5));
+  function sectionAt(px, py) {
+    for (const [w, g] of wheels.entries()) {
+      if (!g.on) continue;
+      const dx = px - g.x,
+        dy = py - g.y,
+        d = Math.hypot(dx, dy);
+      if (d < g.r * 0.22 || d > g.r * 0.72) continue;
+      const n = g.items.length;
+      let q = Math.atan2(dy, dx) - g.rot;
+      q = ((q % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      return { w, k: Math.floor(q / ((Math.PI * 2) / n)) };
+    }
+    return null;
   }
   c.parentElement.addEventListener("pointermove", (e) => {
     if (e.target.closest("a")) return;
     const r = c.getBoundingClientRect();
-    hov = secAt(e.clientX - r.left, e.clientY - r.top);
-    c.parentElement.style.cursor = hov >= 0 ? "pointer" : "";
+    hov = sectionAt(e.clientX - r.left, e.clientY - r.top);
+    overSmall = !hov && onSmall(e.clientX - r.left, e.clientY - r.top);
+    c.parentElement.style.cursor = hov || overSmall ? "pointer" : "";
   });
   c.parentElement.addEventListener("pointerleave", () => {
-    hov = -1;
+    hov = null;
+    overSmall = false;
   });
   c.parentElement.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const r = c.getBoundingClientRect(),
-      k = secAt(e.clientX - r.left, e.clientY - r.top);
-    if (k < 0) {
-      if (zt) menu(false);
+      hit = sectionAt(e.clientX - r.left, e.clientY - r.top);
+    if (!hit && onSmall(e.clientX - r.left, e.clientY - r.top)) {
+      openPop(true);
       return;
     }
-    const m = a + ((k + 0.5) * Math.PI * 2) / 5,
-      rr = G0.r * 0.47;
-    go(SEC[k][1], r.left + G0.ox + Math.cos(m) * rr, r.top + G0.oy + Math.sin(m) * rr);
+    if (!hit) {
+      if (zt) menu(false);
+      openPop(false);
+      return;
+    }
+    const g = wheels[hit.w],
+      m = g.rot + ((hit.k + 0.5) * Math.PI * 2) / g.items.length,
+      rr = g.r * 0.47;
+    go(g.items[hit.k][1], r.left + g.x + Math.cos(m) * rr, r.top + g.y + Math.sin(m) * rr);
   });
+  function drawSections(g, w, s) {
+    const n = g.items.length,
+      st = (Math.PI * 2) / n;
+    g.items.forEach(([lab], k) => {
+      g.pop[k] += ((hov && hov.w === w && hov.k === k ? 1 : 0) - g.pop[k]) * 0.15;
+      const h = g.pop[k],
+        m = g.rot + (k + 0.5) * st,
+        off = h * g.r * 0.09,
+        sc = 1 + h * 0.14;
+      x.save();
+      x.translate(g.x + Math.cos(m) * off, g.y + Math.sin(m) * off);
+      x.scale(sc, sc);
+      sector(0, 0, g.r * 0.24, g.r * 0.68, g.rot + k * st + 0.035, g.rot + (k + 1) * st - 0.035);
+      x.fillStyle = `rgba(${C.gear},${0.04 + h * 0.16})`;
+      x.fill();
+      x.strokeStyle = `rgba(${C.gear},${0.25 + h * 0.55})`;
+      x.lineWidth = 1.2 + h;
+      x.stroke();
+      x.fillStyle = `rgba(${C.text},${0.7 + h * 0.3})`;
+      x.font = `${Math.max(11, (14 + h * 3) * s * 1.1)}px "DotGothic16"`;
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText(lab, Math.cos(m) * g.r * 0.46, Math.sin(m) * g.r * 0.46);
+      x.restore();
+    });
+    x.textBaseline = "alphabetic";
+  }
+  const pop = $("pop");
+  function openPop(on) {
+    if (on) {
+      pop.style.left = small.x + "px";
+      pop.style.top = small.y + "px";
+    }
+    pop.hidden = !on;
+  }
+  addEventListener("hashchange", () => openPop(false));
   function sector(cx, cy, R0, R1, a0, a1) {
     x.beginPath();
     x.arc(cx, cy, R1, a0, a1);
@@ -332,10 +395,12 @@
   }
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && zt) menu(false);
+    if (e.key === "Escape") openPop(false);
   });
   function draw() {
     Z += (zt - Z) * (still ? 1 : 0.09);
-    spd += ((hov >= 0 ? 0 : 1) - spd) * 0.08;
+    spd += ((hov || !pop.hidden ? 0 : overSmall ? 4 : 1) - spd) * 0.08;
+    tag += ((overSmall ? 1 : 0) - tag) * 0.12;
     a += still ? 0 : 0.004 * spd;
     if (Wd) {
       x.clearRect(0, 0, Wd, Ht);
@@ -349,49 +414,31 @@
         s = r1 / 190,
         r2 = (r1 * 24) / 40,
         r3 = (r1 * 16) / 40;
-      G0 = { ox, oy, r: r1 };
       const g2x = ox + (r1 + r2) * 0.93 * Math.cos(-0.5),
         g2y = oy + (r1 + r2) * 0.93 * Math.sin(-0.5);
       const g3x = ox + (r1 + r3) * 0.93 * Math.cos(2.2),
         g3y = oy + (r1 + r3) * 0.93 * Math.sin(2.2);
       x.setLineDash([]);
       gear(ox, oy, r1, 40, a, `rgba(${C.gear},.6)`, 1.4);
-      const st = (Math.PI * 2) / 5;
-      SEC.forEach(([lab], k) => {
-        hv[k] += ((k === hov ? 1 : 0) - hv[k]) * 0.15;
-        const h = hv[k],
-          m = a + (k + 0.5) * st,
-          off = h * r1 * 0.09,
-          cxk = ox + Math.cos(m) * off,
-          cyk = oy + Math.sin(m) * off,
-          sc = 1 + h * 0.14;
-        x.save();
-        x.translate(cxk, cyk);
-        x.scale(sc, sc);
-        sector(0, 0, r1 * 0.24, r1 * 0.68, a + k * st + 0.035, a + (k + 1) * st - 0.035);
-        x.fillStyle = `rgba(${C.gear},${0.04 + h * 0.16})`;
-        x.fill();
-        x.strokeStyle = `rgba(${C.gear},${0.25 + h * 0.55})`;
-        x.lineWidth = 1.2 + h;
-        x.stroke();
-        const lx = Math.cos(m) * r1 * 0.46,
-          ly = Math.sin(m) * r1 * 0.46;
-        x.fillStyle = `rgba(${C.text},${0.7 + h * 0.3})`;
-        x.font = `${Math.max(12, (14 + h * 3) * s * 1.1)}px "DotGothic16"`;
-        x.textAlign = "center";
-        x.textBaseline = "middle";
-        x.fillText(lab, lx, ly);
-        x.restore();
-      });
-      x.textBaseline = "alphabetic";
+      Object.assign(wheels[0], { x: ox, y: oy, r: r1, rot: a });
+      drawSections(wheels[0], 0, s);
+      const rot2 = (-a * 40) / 24 + ph(-0.5, 24);
+      small = { x: g2x, y: g2y, r: r2, on: e < 0.3 };
       x.globalAlpha = 1 - e;
-      gear(g2x, g2y, r2, 24, (-a * 40) / 24 + ph(-0.5, 24), `rgba(${C.gear},.4)`, 1.2);
+      gear(g2x, g2y, r2, 24, rot2, `rgba(${C.gear},${0.4 + tag * 0.4})`, 1.2 + tag);
+      if (tag > 0.02) {
+        x.globalAlpha = tag * (1 - e);
+        x.fillStyle = `rgba(${C.text},.85)`;
+        x.font = `${Math.max(12, 14 * s)}px "DotGothic16"`;
+        x.textAlign = "center";
+        x.fillText("off the clock →", Math.min(g2x, Wd - 70), g2y - r2 * 1.12 - 6 * (1 - tag));
+      }
       gear(g3x, g3y, r3, 16, (-a * 40) / 16 + ph(2.2, 16), `rgba(${C.gear},.4)`, 1.2);
       x.globalAlpha = 1;
       x.fillStyle = `rgba(${C.gear},.75)`;
       x.font = `${Math.max(11, 12 * s)}px "DotGothic16"`;
       x.textAlign = "center";
-      x.fillText(hov >= 0 ? "go →" : "pick", ox, oy + 4);
+      x.fillText(hov && hov.w === 0 ? "go →" : "pick", ox, oy + 4);
       x.globalAlpha = 1 - e;
       x.setLineDash([6, 6]);
       x.strokeStyle = `rgba(${C.text},.2)`;
@@ -484,10 +531,194 @@
     const h = a2.getAttribute("href");
     if (h === location.hash || (h === "#home" && !location.hash)) return;
     e.preventDefault();
+    if (a2.closest(".sub")) {
+      location.hash = h;
+      return;
+    }
     const src = a2.querySelector(".ng,#lg") || a2,
       r = src.getBoundingClientRect();
     go(h, r.left + r.width / 2, r.top + r.height / 2);
   });
+
+  // bookshelf
+  const reader = $("reader");
+  const openBook = (b) => {
+    const info = books[b.dataset.title] || {};
+    $("rd-genre").textContent = [info.genre, info.year].filter(Boolean).join(" · ");
+    $("rd-title").textContent = b.dataset.title;
+    $("rd-by").textContent = "by " + b.dataset.author;
+    $("rd-sum").textContent = info.summary || "";
+    $("rd-line").textContent = info.learned || "";
+    reader.style.setProperty("--cover", getComputedStyle(b).getPropertyValue("--top"));
+    reader.hidden = false;
+    $("rd-close").focus();
+  };
+  const closeBook = () => (reader.hidden = true);
+  document.querySelectorAll(".book").forEach((b) => b.addEventListener("click", () => openBook(b)));
+  $("rd-close").addEventListener("click", closeBook);
+  reader.addEventListener("click", (e) => e.target === reader && closeBook());
+  addEventListener("keydown", (e) => e.key === "Escape" && closeBook());
+  addEventListener("hashchange", closeBook);
+
+  // logbook globe
+  (() => {
+    const cv = $("globe");
+    if (!cv || !window.d3 || !window.topojson) return;
+    const g = cv.getContext("2d");
+    const proj = d3.geoOrthographic().clipAngle(90).precision(0.6);
+    const path = d3.geoPath(proj, g);
+    const grat = d3.geoGraticule10();
+    const places = [...moves, ...visited, ...nextUp];
+    const ll = (p) => [p.lon, p.lat];
+    let land = null,
+      size = 0,
+      rot = [100, -25],
+      aim = null,
+      pick = -1,
+      drag = null,
+      dirty = true;
+    fetch("assets/land-110m.json")
+      .then((r) => r.json())
+      .then((w) => {
+        land = topojson.feature(w, w.objects.land);
+        dirty = true;
+      })
+      .catch(() => {});
+    new ResizeObserver(() => {
+      const w = cv.clientWidth,
+        d = devicePixelRatio || 1;
+      size = w;
+      cv.width = w * d;
+      cv.height = w * d;
+      g.setTransform(d, 0, 0, d, 0, 0);
+      proj.translate([w / 2, w / 2]).scale(w / 2 - 6);
+      dirty = true;
+    }).observe(cv);
+    const item = (p, i, n) =>
+      `<li><button data-i="${i}"><span>${String(n).padStart(2, "0")}</span><b>${p.place}</b></button></li>`;
+    $("trips").innerHTML =
+      `<h3 class="trips-h">Route</h3><ol>${moves.map((p, i) => item(p, i, i + 1)).join("")}</ol>` +
+      `<h3 class="trips-h">Visited</h3><ol>${visited.map((p, i) => item(p, moves.length + i, i + 1)).join("")}</ol>` +
+      `<h3 class="trips-h">Want to visit next</h3><ol class="next">${nextUp.map((p, i) => item(p, moves.length + visited.length + i, i + 1)).join("")}</ol>`;
+    $("trips").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      pick = +b.dataset.i;
+      const p = places[pick];
+      aim = [-p.lon, -p.lat * 0.8];
+      $("trips")
+        .querySelectorAll("button")
+        .forEach((x) => x.classList.toggle("on", x === b));
+    });
+    cv.addEventListener("pointerdown", (e) => {
+      drag = { x: e.clientX, y: e.clientY, r: rot.slice() };
+      cv.setPointerCapture(e.pointerId);
+      aim = null;
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      rot = [
+        drag.r[0] + (e.clientX - drag.x) * 0.35,
+        Math.max(-60, Math.min(60, drag.r[1] - (e.clientY - drag.y) * 0.35)),
+      ];
+      dirty = true;
+    });
+    cv.addEventListener("pointerup", () => (drag = null));
+    new MutationObserver(() => (dirty = true)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    function render() {
+      proj.rotate(rot);
+      const cs = getComputedStyle(document.documentElement),
+        ink = cs.getPropertyValue("--gear").trim(),
+        txt = cs.getPropertyValue("--text").trim(),
+        acc = cs.getPropertyValue("--acc").trim(),
+        facing = (p) => d3.geoDistance(p, [-rot[0], -rot[1]]) < Math.PI / 2 - 0.02;
+      g.clearRect(0, 0, size, size);
+      g.beginPath();
+      path({ type: "Sphere" });
+      g.fillStyle = `rgba(${ink},.05)`;
+      g.fill();
+      g.lineWidth = 1.2;
+      g.strokeStyle = `rgba(${ink},.55)`;
+      g.stroke();
+      g.beginPath();
+      path(grat);
+      g.lineWidth = 0.6;
+      g.strokeStyle = `rgba(${ink},.16)`;
+      g.stroke();
+      if (land) {
+        g.beginPath();
+        path(land);
+        g.fillStyle = `rgba(${ink},.16)`;
+        g.fill();
+        g.lineWidth = 0.8;
+        g.strokeStyle = `rgba(${ink},.6)`;
+        g.stroke();
+      }
+      g.beginPath();
+      path({ type: "LineString", coordinates: moves.map(ll) });
+      g.setLineDash([5, 4]);
+      g.lineWidth = 1.6;
+      g.strokeStyle = acc;
+      g.stroke();
+      g.setLineDash([]);
+      g.font = '12px "DotGothic16", monospace';
+      places.forEach((p, i) => {
+        if (!facing(ll(p))) return;
+        const [x, y] = proj(ll(p)),
+          onRoute = i < moves.length,
+          isNext = i >= moves.length + visited.length;
+        g.beginPath();
+        if (isNext) {
+          g.arc(x, y, 5, 0, 7);
+          g.setLineDash([2, 2]);
+          g.strokeStyle = acc;
+          g.lineWidth = 1.4;
+          g.stroke();
+          g.setLineDash([]);
+        } else {
+          g.arc(x, y, onRoute ? 5 : 3.5, 0, 7);
+          g.fillStyle = onRoute ? `rgba(${txt},.9)` : acc;
+          g.fill();
+        }
+        if (!onRoute && !isNext && i !== pick) return;
+        if (i === pick) {
+          g.beginPath();
+          g.arc(x, y, 9, 0, 7);
+          g.strokeStyle = acc;
+          g.lineWidth = 1;
+          g.stroke();
+        }
+        const label = isNext ? `${p.place} (next)` : p.place,
+          left = x + 12 + g.measureText(label).width > size - 4;
+        g.fillStyle = `rgba(${txt},.85)`;
+        g.textAlign = left ? "right" : "left";
+        g.fillText(label, left ? x - 12 : x + 12, y - 8);
+        g.textAlign = "left";
+      });
+      $("globe-read").textContent =
+        `${moves.length} on the route · ${visited.length} visited · ${nextUp.length} next`;
+    }
+    function frame() {
+      if (size && $("v-logbook").classList.contains("on")) {
+        if (aim && !drag) {
+          rot[0] += (aim[0] - rot[0]) * 0.12;
+          rot[1] += (aim[1] - rot[1]) * 0.12;
+          if (Math.abs(aim[0] - rot[0]) + Math.abs(aim[1] - rot[1]) < 0.05) aim = null;
+          dirty = true;
+        }
+        if (dirty) {
+          render();
+          dirty = false;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    addEventListener("hashchange", () => (dirty = true));
+    frame();
+  })();
 
   // building-now cycle
   const cyc = $("cyc"),

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <script>
     try {
-      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      if (localStorage.getItem("theme") === "light") delete document.documentElement.dataset.theme;
     } catch (e) {}
   </script>
   <head>
@@ -138,6 +138,53 @@
       <div class="view" id="v-home">
         <header class="hero">
           <canvas id="g" aria-hidden="true"></canvas>
+          <div class="pop m" id="pop" hidden>
+            <span class="pop-h">off the clock</span>
+            <a href="#nature"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Nature</span></a
+            >
+            <a href="#bookshelf"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Bookshelf</span></a
+            >
+            <a href="#logbook"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Logbook</span></a
+            >
+            <a href="#screentime"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Screen Time</span></a
+            >
+          </div>
           <div class="wrap">
             <div class="hi">Hi, I'm Vebhav Thilak.</div>
             <h1><span class="gl" id="t" data-t=""></span><span class="cur"></span></h1>
@@ -152,6 +199,257 @@
             </div>
           </div>
         </header>
+        <section class="strip" aria-label="Off the clock">
+          <div class="strip-head wrap m">
+            <span>off the clock</span><a href="#nature">more →</a>
+          </div>
+          <div class="reel">
+            <div class="reel-track">
+              <figure class="frame">
+                <img src="assets/photos/p02.jpg" alt="Mt. Shasta" loading="lazy" />
+                <figcaption class="m">Mt. Shasta</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p01.jpg" alt="Golden Gate" loading="lazy" />
+                <figcaption class="m">Golden Gate</figcaption>
+              </figure>
+              <figure class="frame">
+                <img
+                  src="assets/photos/p16.jpg"
+                  alt="Evening ride"
+                  loading="lazy"
+                  style="object-position: 50% 76%"
+                />
+                <figcaption class="m">Evening ride</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p03.jpg" alt="Bay Bridge" loading="lazy" />
+                <figcaption class="m">Bay Bridge</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p04.jpg" alt="Mission hills" loading="lazy" />
+                <figcaption class="m">Mission hills</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p05.jpg" alt="Waterfall" loading="lazy" />
+                <figcaption class="m">Waterfall</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p06.jpg" alt="Alpine lake" loading="lazy" />
+                <figcaption class="m">Alpine lake</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p07.jpg" alt="Summit" loading="lazy" />
+                <figcaption class="m">Summit</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p08.jpg" alt="Through the pines" loading="lazy" />
+                <figcaption class="m">Through the pines</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p09.jpg" alt="Lake sunset" loading="lazy" />
+                <figcaption class="m">Lake sunset</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p10.jpg" alt="Snowline" loading="lazy" />
+                <figcaption class="m">Snowline</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p11.jpg" alt="Evening drive" loading="lazy" />
+                <figcaption class="m">Evening drive</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p12.jpg" alt="City lights" loading="lazy" />
+                <figcaption class="m">City lights</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p13.jpg" alt="San Francisco" loading="lazy" />
+                <figcaption class="m">San Francisco</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p14.jpg" alt="Downtown dusk" loading="lazy" />
+                <figcaption class="m">Downtown dusk</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p15.jpg" alt="Street lights" loading="lazy" />
+                <figcaption class="m">Street lights</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p17.jpg" alt="Snow day" loading="lazy" />
+                <figcaption class="m">Snow day</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p18.jpg" alt="Camp at night" loading="lazy" />
+                <figcaption class="m">Camp at night</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p19.jpg" alt="Night trail" loading="lazy" />
+                <figcaption class="m">Night trail</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p20.jpg" alt="Night sky" loading="lazy" />
+                <figcaption class="m">Night sky</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p21.jpg" alt="Palm sunset" loading="lazy" />
+                <figcaption class="m">Palm sunset</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p22.jpg" alt="Golden hour" loading="lazy" />
+                <figcaption class="m">Golden hour</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p23.jpg" alt="Ferry Building" loading="lazy" />
+                <figcaption class="m">Ferry Building</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p24.jpg" alt="Car show" loading="lazy" />
+                <figcaption class="m">Car show</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p25.jpg" alt="Slingshot" loading="lazy" />
+                <figcaption class="m">Slingshot</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p26.jpg" alt="Custom paint" loading="lazy" />
+                <figcaption class="m">Custom paint</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p27.jpg" alt="Race car" loading="lazy" />
+                <figcaption class="m">Race car</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p28.jpg" alt="Red Alfa" loading="lazy" />
+                <figcaption class="m">Red Alfa</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/photos/p29.jpg" alt="Beach sunset" loading="lazy" />
+                <figcaption class="m">Beach sunset</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p02.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Mt. Shasta</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p01.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Golden Gate</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img
+                  src="assets/photos/p16.jpg"
+                  alt=""
+                  loading="lazy"
+                  style="object-position: 50% 76%"
+                />
+                <figcaption class="m">Evening ride</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p03.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Bay Bridge</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p04.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Mission hills</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p05.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Waterfall</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p06.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Alpine lake</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p07.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Summit</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p08.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Through the pines</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p09.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Lake sunset</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p10.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Snowline</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p11.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Evening drive</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p12.jpg" alt="" loading="lazy" />
+                <figcaption class="m">City lights</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p13.jpg" alt="" loading="lazy" />
+                <figcaption class="m">San Francisco</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p14.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Downtown dusk</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p15.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Street lights</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p17.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Snow day</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p18.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Camp at night</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p19.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Night trail</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p20.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Night sky</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p21.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Palm sunset</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p22.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Golden hour</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p23.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Ferry Building</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p24.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Car show</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p25.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Slingshot</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p26.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Custom paint</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p27.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Race car</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p28.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Red Alfa</figcaption>
+              </figure>
+              <figure class="frame" aria-hidden="true">
+                <img src="assets/photos/p29.jpg" alt="" loading="lazy" />
+                <figcaption class="m">Beach sunset</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
       </div>
       <div class="view" id="v-projects">
         <div class="wrap">
@@ -221,6 +519,664 @@
           </div>
         </div>
       </div>
+      <div class="view" id="v-nature">
+        <div class="wrap">
+          <div class="ph-h">
+            <div class="kicker m">off the clock</div>
+            <h1>Nature</h1>
+            <p>Trails, campsites and views from outside.</p>
+          </div>
+          <nav class="sub m" aria-label="Off the clock">
+            <a href="#nature" aria-current="page"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Nature</span></a
+            ><a href="#bookshelf"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Bookshelf</span></a
+            ><a href="#logbook"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Logbook</span></a
+            >
+            <a href="#screentime"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Screen Time</span></a
+            >
+          </nav>
+          <section class="oc">
+            <div class="contact">
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p02.jpg" alt="Mt. Shasta" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>01A</span><span>Mt. Shasta</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p01.jpg" alt="Golden Gate" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>02A</span><span>Golden Gate</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img
+                    src="assets/photos/p16.jpg"
+                    alt="Evening ride"
+                    loading="lazy"
+                    style="object-position: 50% 76%"
+                  />
+                </div>
+                <figcaption class="m"><span>03A</span><span>Evening ride</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p03.jpg" alt="Bay Bridge" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>04A</span><span>Bay Bridge</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p04.jpg" alt="Mission hills" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>05A</span><span>Mission hills</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p05.jpg" alt="Waterfall" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>06A</span><span>Waterfall</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p06.jpg" alt="Alpine lake" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>07A</span><span>Alpine lake</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p07.jpg" alt="Summit" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>08A</span><span>Summit</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p08.jpg" alt="Through the pines" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>09A</span><span>Through the pines</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p09.jpg" alt="Lake sunset" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>10A</span><span>Lake sunset</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p10.jpg" alt="Snowline" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>11A</span><span>Snowline</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p11.jpg" alt="Evening drive" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>12A</span><span>Evening drive</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p12.jpg" alt="City lights" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>13A</span><span>City lights</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p13.jpg" alt="San Francisco" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>14A</span><span>San Francisco</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p14.jpg" alt="Downtown dusk" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>15A</span><span>Downtown dusk</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p15.jpg" alt="Street lights" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>16A</span><span>Street lights</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p17.jpg" alt="Snow day" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>17A</span><span>Snow day</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p18.jpg" alt="Camp at night" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>18A</span><span>Camp at night</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p19.jpg" alt="Night trail" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>19A</span><span>Night trail</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p20.jpg" alt="Night sky" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>20A</span><span>Night sky</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p21.jpg" alt="Palm sunset" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>21A</span><span>Palm sunset</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p22.jpg" alt="Golden hour" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>22A</span><span>Golden hour</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p23.jpg" alt="Ferry Building" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>23A</span><span>Ferry Building</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p24.jpg" alt="Car show" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>24A</span><span>Car show</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p25.jpg" alt="Slingshot" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>25A</span><span>Slingshot</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p26.jpg" alt="Custom paint" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>26A</span><span>Custom paint</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p27.jpg" alt="Race car" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>27A</span><span>Race car</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p28.jpg" alt="Red Alfa" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>28A</span><span>Red Alfa</span></figcaption>
+              </figure>
+              <figure class="neg">
+                <div class="pic">
+                  <img src="assets/photos/p29.jpg" alt="Beach sunset" loading="lazy" />
+                </div>
+                <figcaption class="m"><span>29A</span><span>Beach sunset</span></figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="view" id="v-bookshelf">
+        <div class="wrap">
+          <div class="ph-h">
+            <div class="kicker m">off the clock</div>
+            <h1>Bookshelf</h1>
+            <p>What I'm reading and what stuck with me.</p>
+          </div>
+          <nav class="sub m" aria-label="Off the clock">
+            <a href="#nature"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Nature</span></a
+            ><a href="#bookshelf" aria-current="page"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Bookshelf</span></a
+            ><a href="#logbook"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Logbook</span></a
+            >
+            <a href="#screentime"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Screen Time</span></a
+            >
+          </nav>
+          <section class="oc">
+            <div class="case">
+              <div class="shelf-row">
+                <button
+                  class="book"
+                  style="
+                    --h: 212px;
+                    --w: 44px;
+                    --d: -0.37s;
+                    --dt: #120d12;
+                    --db: #3d121a;
+                    --lt: #121212;
+                    --lb: #161c25;
+                  "
+                  data-title="The Psychology of Money"
+                  data-author="Morgan Housel"
+                >
+                  <span class="band"></span><span class="t">Psychology of Money</span
+                  ><span class="a">Housel</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 196px;
+                    --w: 36px;
+                    --d: -0.74s;
+                    --dt: #381219;
+                    --db: #711923;
+                    --lt: #161b23;
+                    --lb: #1c293c;
+                  "
+                  data-title="The Lean Startup"
+                  data-author="Eric Ries"
+                >
+                  <span class="band"></span><span class="t">The Lean Startup</span
+                  ><span class="a">Ries</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 224px;
+                    --w: 52px;
+                    --d: -1.11s;
+                    --dt: #6d1822;
+                    --db: #a61f2c;
+                    --lt: #1c283a;
+                    --lb: #223553;
+                  "
+                  data-title="Life 3.0"
+                  data-author="Max Tegmark"
+                >
+                  <span class="band"></span><span class="t">Life 3.0</span
+                  ><span class="a">Tegmark</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 180px;
+                    --w: 32px;
+                    --d: -1.48s;
+                    --dt: #a21f2b;
+                    --db: #db2636;
+                    --lt: #213451;
+                    --lb: #27416a;
+                  "
+                  data-title="To Engineer Is Human"
+                  data-author="Henry Petroski"
+                >
+                  <span class="band"></span><span class="t">To Engineer Is Human</span
+                  ><span class="a">Petroski</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 204px;
+                    --w: 40px;
+                    --d: -1.85s;
+                    --dt: #d62535;
+                    --db: #fb2b49;
+                    --lt: #274068;
+                    --lb: #31507f;
+                  "
+                  data-title="The Master Algorithm"
+                  data-author="Pedro Domingos"
+                >
+                  <span class="band"></span><span class="t">The Master Algorithm</span
+                  ><span class="a">Domingos</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 216px;
+                    --w: 48px;
+                    --d: -0.02s;
+                    --dt: #fc2b46;
+                    --db: #ed2f75;
+                    --lt: #2f4e7e;
+                    --lb: #436291;
+                  "
+                  data-title="Rise of the Robots"
+                  data-author="Martin Ford"
+                >
+                  <span class="band"></span><span class="t">Rise of the Robots</span
+                  ><span class="a">Ford</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 188px;
+                    --w: 38px;
+                    --d: -0.39s;
+                    --dt: #ee2f71;
+                    --db: #e033a0;
+                    --lt: #416090;
+                    --lb: #5574a3;
+                  "
+                  data-title="The Little Book of Common Sense Investing"
+                  data-author="John C. Bogle"
+                >
+                  <span class="band"></span><span class="t">Common Sense Investing</span
+                  ><span class="a">Bogle</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 200px;
+                    --w: 42px;
+                    --d: -0.76s;
+                    --dt: #e1339d;
+                    --db: #d237cb;
+                    --lt: #5473a1;
+                    --lb: #6786b4;
+                  "
+                  data-title="The Most Important Thing"
+                  data-author="Howard Marks"
+                >
+                  <span class="band"></span><span class="t">The Most Important Thing</span
+                  ><span class="a">Marks</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 214px;
+                    --w: 46px;
+                    --d: -0.76s;
+                    --dt: #d337c8;
+                    --db: #c53bf7;
+                    --lt: #6685b3;
+                    --lb: #7a99c6;
+                  "
+                  data-title="Project Hail Mary"
+                  data-author="Andy Weir"
+                >
+                  <span class="band"></span><span class="t">Project Hail Mary</span
+                  ><span class="a">Weir</span><span class="band"></span>
+                </button>
+                <button
+                  class="book"
+                  style="
+                    --h: 224px;
+                    --w: 54px;
+                    --d: -0.76s;
+                    --dt: #c63bf3;
+                    --db: #c23cff;
+                    --lt: #7897c4;
+                    --lb: #7d9cc9;
+                  "
+                  data-title="Dune"
+                  data-author="Frank Herbert"
+                >
+                  <span class="band"></span><span class="t">Dune</span><span class="a">Herbert</span
+                  ><span class="band"></span>
+                </button>
+                <div class="lean" aria-hidden="true"></div>
+                <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="plank"></div>
+            </div>
+            <p class="shelf-note m" id="shelf-note">click a book to open it</p>
+            <div class="reader" id="reader" hidden>
+              <div class="spread" role="dialog" aria-modal="true" aria-labelledby="rd-title">
+                <div class="page left">
+                  <div class="m rd-k" id="rd-genre"></div>
+                  <h2 id="rd-title"></h2>
+                  <div class="m rd-by" id="rd-by"></div>
+                  <p id="rd-sum"></p>
+                </div>
+                <div class="page right">
+                  <div class="m rd-k">one thing I learned</div>
+                  <blockquote id="rd-line"></blockquote>
+                  <button class="m rd-close" id="rd-close">close ×</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="view" id="v-logbook">
+        <div class="wrap">
+          <div class="ph-h">
+            <div class="kicker m">off the clock</div>
+            <h1>Logbook</h1>
+            <p>Places I've been. Drag the globe to spin it, or pick a place.</p>
+          </div>
+          <nav class="sub m" aria-label="Off the clock">
+            <a href="#nature"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Nature</span></a
+            ><a href="#bookshelf"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Bookshelf</span></a
+            ><a href="#logbook" aria-current="page"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Logbook</span></a
+            >
+            <a href="#screentime"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Screen Time</span></a
+            >
+          </nav>
+          <section class="oc globe-wrap">
+            <div class="globe-box">
+              <canvas
+                id="globe"
+                aria-label="Globe showing the places I've been and the path between them"
+              ></canvas>
+              <div class="globe-read m" id="globe-read"></div>
+            </div>
+            <div class="trips m" id="trips"></div>
+          </section>
+        </div>
+      </div>
+      <div class="view" id="v-screentime">
+        <div class="wrap">
+          <div class="ph-h">
+            <div class="kicker m">off the clock</div>
+            <h1>Screen Time</h1>
+            <p>Shows and movies I keep coming back to. Pick a channel.</p>
+          </div>
+          <nav class="sub m" aria-label="Off the clock">
+            <a href="#nature"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Nature</span></a
+            ><a href="#bookshelf"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Bookshelf</span></a
+            ><a href="#logbook"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Logbook</span></a
+            >
+            <a href="#screentime" aria-current="page"
+              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle r="6.5" />
+                  <circle r="2" />
+                  <path
+                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
+                  />
+                </g></svg
+              ><span>Screen Time</span></a
+            >
+          </nav>
+          <section class="oc">
+            <div class="tvs">
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/sea.svg)">
+                  <span class="ch m">CH 01</span><b class="m">One Piece</b
+                  ><span class="m tag">anime · my #1</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/umbrella.svg)">
+                  <span class="ch m">CH 02</span><b class="m">How I Met Your Mother</b
+                  ><span class="m tag">sitcom</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/city.svg)">
+                  <span class="ch m">CH 03</span><b class="m">Suits</b
+                  ><span class="m tag">legal drama</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/sunset.svg)">
+                  <span class="ch m">CH 04</span><b class="m">Outer Banks</b
+                  ><span class="m tag">adventure</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/house.svg)">
+                  <span class="ch m">CH 05</span><b class="m">Good American Family</b
+                  ><span class="m tag">drama</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/belt.svg)">
+                  <span class="ch m">CH 06</span><b class="m">Cobra Kai</b
+                  ><span class="m tag">martial arts</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/lights.svg)">
+                  <span class="ch m">CH 07</span><b class="m">Stranger Things</b
+                  ><span class="m tag">sci-fi</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/comic.svg)">
+                  <span class="ch m">CH 08</span><b class="m">Spider-Verse</b
+                  ><span class="m tag">Miles Morales</span>
+                </div>
+              </figure>
+              <figure class="tv on">
+                <div class="screen" style="background-image: url(assets/tv/stars.svg)">
+                  <span class="ch m">CH 09</span><b class="m">Star Wars</b
+                  ><span class="m tag">saga</span>
+                </div>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
       <div class="view" id="v-contact">
         <div class="wrap">
           <div class="ph-h">
@@ -241,6 +1197,9 @@
       <div class="wrap"><span>© 2026 Vebhav Thilak</span><span>Fremont, CA</span></div>
     </footer>
 
+    <script src="js/vendor/d3-array.min.js"></script>
+    <script src="js/vendor/d3-geo.min.js"></script>
+    <script src="js/vendor/topojson-client.min.js"></script>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
   </body>

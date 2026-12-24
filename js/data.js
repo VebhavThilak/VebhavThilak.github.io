@@ -156,3 +156,99 @@ const experience = [
     desc: "Built a Node.js and Express API, a staff dashboard and a profile page used by 100+ client users.",
   },
 ];
+
+const moves = [
+  { place: "Chennai, India", lat: 13.08, lon: 80.27 },
+  { place: "Dallas, TX", lat: 32.78, lon: -96.8 },
+  { place: "Fremont, CA", lat: 37.55, lon: -121.99 },
+];
+
+const visited = [
+  { place: "Seattle, WA", lat: 47.61, lon: -122.33 },
+  { place: "Lake Tahoe", lat: 39.1, lon: -120.03 },
+  { place: "Reno, NV", lat: 39.53, lon: -119.81 },
+  { place: "Hawaii", lat: 20.8, lon: -156.3 },
+  { place: "Tennessee", lat: 35.86, lon: -86.66 },
+  { place: "Florida", lat: 28.0, lon: -81.7 },
+  { place: "Washington, DC", lat: 38.91, lon: -77.04 },
+  { place: "New Jersey", lat: 40.06, lon: -74.41 },
+  { place: "New York", lat: 40.71, lon: -74.01 },
+  { place: "Costa Rica", lat: 9.75, lon: -83.75 },
+];
+
+const nextUp = [{ place: "Japan", lat: 36.2, lon: 138.25 }];
+
+const books = {
+  "The Psychology of Money": {
+    year: 2020,
+    genre: "Personal finance",
+    summary:
+      "Short stories about how people really behave with money. Housel argues that habits, patience and avoiding big mistakes matter more than being smart about markets.",
+    learned: "Saving is the part of building wealth I fully control. The returns are not.",
+  },
+  "The Lean Startup": {
+    year: 2011,
+    genre: "Startups",
+    summary:
+      "A method for building products under uncertainty: launch a minimum viable product, measure how people use it, learn, and decide whether to keep going or pivot.",
+    learned:
+      "Ship the smallest thing that tests the idea, then let real users tell me what to build next.",
+  },
+  "Life 3.0": {
+    year: 2017,
+    genre: "Artificial intelligence",
+    summary:
+      "A physicist looks at how AI could change jobs, laws, warfare and the long-term future, and lays out possible outcomes depending on the choices we make now.",
+    learned: "The best time to decide where AI should go is before it gets there.",
+  },
+  "To Engineer Is Human": {
+    year: 1985,
+    genre: "Engineering",
+    summary:
+      "Through bridge collapses and other structural failures, Petroski shows that engineering moves forward by studying what broke and why.",
+    learned: "Every failure is data. Designs get better because something broke first.",
+  },
+  "The Master Algorithm": {
+    year: 2015,
+    genre: "Machine learning",
+    summary:
+      "A tour of the five main schools of machine learning and the search for a single algorithm that could learn anything from data.",
+    learned:
+      "Machine learning is not one idea. It is several schools that each see learning differently.",
+  },
+  "Rise of the Robots": {
+    year: 2015,
+    genre: "Technology and the economy",
+    summary:
+      "Ford argues that automation and AI will reach well beyond factory work into skilled jobs, and looks at how the economy might need to adapt.",
+    learned: "Automation does not stop at repetitive work. It keeps moving up the skill ladder.",
+  },
+  "The Little Book of Common Sense Investing": {
+    year: 2007,
+    genre: "Investing",
+    summary:
+      "The founder of Vanguard makes the case for low-cost index funds over trying to pick winning stocks or funds.",
+    learned: "Fees compound just like returns, so keeping costs low is an edge anyone can have.",
+  },
+  "The Most Important Thing": {
+    year: 2011,
+    genre: "Investing",
+    summary:
+      "Lessons from Howard Marks's investor memos on risk, market cycles and thinking differently from the crowd.",
+    learned: "Think one step past what everyone else already expects.",
+  },
+  "Project Hail Mary": {
+    year: 2021,
+    genre: "Science fiction",
+    summary:
+      "A science teacher wakes up alone on a spaceship with no memory and has to use physics, chemistry and a lot of experiments to save Earth.",
+    learned: "When you are stuck, break the problem down and test one thing at a time.",
+  },
+  Dune: {
+    year: 1965,
+    genre: "Science fiction",
+    summary:
+      "On a desert planet that holds the most valuable resource in the universe, a young heir is pulled into a fight over power, ecology and survival.",
+    learned: "Whoever understands the environment best has the real advantage.",
+  },
+};
