@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vebhavthilak.github.io/sitemap.xml
