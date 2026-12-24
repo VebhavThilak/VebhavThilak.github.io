@@ -143,7 +143,6 @@
     "nature",
     "bookshelf",
     "logbook",
-    "screentime",
   ];
   function route() {
     let h = location.hash.slice(1);
@@ -559,6 +558,142 @@
   reader.addEventListener("click", (e) => e.target === reader && closeBook());
   addEventListener("keydown", (e) => e.key === "Escape" && closeBook());
   addEventListener("hashchange", closeBook);
+
+  // screen time
+  (() => {
+    const shows = [
+      { title: "One Piece", tag: "anime · my #1", art: "sea" },
+      { title: "How I Met Your Mother", tag: "sitcom", art: "umbrella" },
+      { title: "Suits", tag: "legal drama", art: "city" },
+      { title: "Outer Banks", tag: "adventure", art: "sunset" },
+      { title: "Good American Family", tag: "drama", art: "house" },
+      { title: "Cobra Kai", tag: "martial arts", art: "belt" },
+      { title: "Stranger Things", tag: "sci-fi", art: "lights" },
+      { title: "Spider-Verse", tag: "Miles Morales", art: "comic" },
+      { title: "Star Wars", tag: "saga", art: "stars" },
+    ];
+    const screen = $("vt-screen");
+    const noise = $("vt-noise");
+    const nctx = noise.getContext("2d");
+    let ch = 0,
+      prev = 0,
+      on = false,
+      busy = null;
+
+    shows.forEach((s) => {
+      const img = new Image();
+      img.src = `assets/tv/${s.art}.svg`;
+    });
+
+    $("vt-pad").innerHTML = shows
+      .map(
+        (_, i) =>
+          `<button class="vt-btn" data-ch="${i}" aria-label="Channel ${i + 1}">${i + 1}</button>`,
+      )
+      .join("");
+
+    function drawStatic() {
+      const d = nctx.createImageData(160, 120);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const v = Math.random() * 255;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+        d.data[i + 3] = 255;
+      }
+      nctx.putImageData(d, 0, 0);
+    }
+
+    function show(i) {
+      const s = shows[i];
+      $("vt-pic").style.backgroundImage = `url(assets/tv/${s.art}.svg)`;
+      $("vt-show").textContent = s.title;
+      $("vt-tag").textContent = s.tag;
+      const osd = $("vt-osd");
+      osd.textContent = "CH " + String(i + 1).padStart(2, "0");
+      osd.classList.remove("show");
+      void osd.offsetWidth;
+      osd.classList.add("show");
+      $("vt-pad")
+        .querySelectorAll("[data-ch]")
+        .forEach((b) => {
+          const me = +b.dataset.ch === i;
+          b.classList.toggle("on", me && b.classList.contains("vt-btn"));
+          b.setAttribute("aria-current", me);
+        });
+    }
+
+    function tune(i) {
+      if (!on) {
+        on = true;
+        screen.classList.remove("off");
+      }
+      i = (i + shows.length) % shows.length;
+      if (i !== ch) prev = ch;
+      ch = i;
+      blink();
+      if (still) return show(ch);
+      clearInterval(busy);
+      noise.style.opacity = 1;
+      let n = 0;
+      busy = setInterval(() => {
+        drawStatic();
+        if (++n === 3) show(ch);
+        if (n > 6) {
+          clearInterval(busy);
+          noise.style.opacity = 0;
+        }
+      }, 45);
+    }
+
+    function blink() {
+      const e = $("vt-eye");
+      e.classList.add("blink");
+      setTimeout(() => e.classList.remove("blink"), 160);
+    }
+
+    function power() {
+      blink();
+      on = !on;
+      if (on) {
+        screen.classList.remove("off");
+        tune(ch);
+      } else {
+        screen.classList.add("powering");
+        setTimeout(() => {
+          screen.classList.add("off");
+          screen.classList.remove("powering");
+        }, 420);
+      }
+    }
+
+    $("vt-pad").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ch]");
+      if (b) tune(+b.dataset.ch);
+    });
+    $("vt-up").onclick = () => tune(ch + 1);
+    $("vt-down").onclick = () => tune(ch - 1);
+    $("vt-last").onclick = () => tune(prev);
+    $("vt-rand").onclick = () => {
+      let r = ch;
+      while (r === ch) r = Math.floor(Math.random() * shows.length);
+      tune(r);
+    };
+    $("vt-power").onclick = power;
+    addEventListener("keydown", (e) => {
+      if (!$("v-bookshelf").classList.contains("on") || e.target.closest("input, textarea")) return;
+      if (e.key === "ArrowUp" || e.key === "ArrowRight") tune(ch + 1);
+      else if (e.key === "ArrowDown" || e.key === "ArrowLeft") tune(ch - 1);
+      else if (/^[1-9]$/.test(e.key)) tune(+e.key - 1);
+      else return;
+      const target = e.key.startsWith("Arrow")
+        ? $(e.key === "ArrowUp" || e.key === "ArrowRight" ? "vt-up" : "vt-down")
+        : document.querySelector(`.vt-pad [data-ch="${+e.key - 1}"]`);
+      if (target) {
+        target.classList.add("press");
+        setTimeout(() => target.classList.remove("press"), 120);
+      }
+      e.preventDefault();
+    });
+  })();
 
   // logbook globe
   (() => {

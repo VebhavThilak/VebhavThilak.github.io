@@ -41,7 +41,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css?v=42bd99bd" />
+    <link rel="stylesheet" href="css/style.css?v=a63fdf6a" />
   </head>
   <body>
     <div class="top">
@@ -160,7 +160,7 @@
                     d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
                   />
                 </g></svg
-              ><span>Bookshelf</span></a
+              ><span>Library</span></a
             >
             <a href="#logbook"
               ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
@@ -172,17 +172,6 @@
                   />
                 </g></svg
               ><span>Logbook</span></a
-            >
-            <a href="#screentime"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Screen Time</span></a
             >
           </div>
           <div class="wrap">
@@ -546,7 +535,7 @@
                     d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
                   />
                 </g></svg
-              ><span>Bookshelf</span></a
+              ><span>Library</span></a
             ><a href="#logbook"
               ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="1.6">
@@ -557,17 +546,6 @@
                   />
                 </g></svg
               ><span>Logbook</span></a
-            >
-            <a href="#screentime"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Screen Time</span></a
             >
           </nav>
           <section class="oc">
@@ -759,8 +737,8 @@
         <div class="wrap">
           <div class="ph-h">
             <div class="kicker m">off the clock</div>
-            <h1>Bookshelf</h1>
-            <p>What I'm reading and what stuck with me.</p>
+            <h1>Library</h1>
+            <p>Books that stuck with me, and the shows I keep coming back to.</p>
           </div>
           <nav class="sub m" aria-label="Off the clock">
             <a href="#nature"
@@ -782,7 +760,7 @@
                     d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
                   />
                 </g></svg
-              ><span>Bookshelf</span></a
+              ><span>Library</span></a
             ><a href="#logbook"
               ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="1.6">
@@ -793,17 +771,6 @@
                   />
                 </g></svg
               ><span>Logbook</span></a
-            >
-            <a href="#screentime"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Screen Time</span></a
             >
           </nav>
           <section class="oc">
@@ -1001,6 +968,53 @@
               </div>
             </div>
           </section>
+          <section class="oc vt-sec">
+            <h2 class="oc-h m">Screen Time</h2>
+            <div class="vt-room">
+              <div class="vt-tv">
+                <div class="vt-screen off" id="vt-screen">
+                  <div class="vt-pic" id="vt-pic"></div>
+                  <canvas id="vt-noise" width="160" height="120"></canvas>
+                  <div class="vt-osd m" id="vt-osd">CH 01</div>
+                  <div class="vt-bar">
+                    <b class="m" id="vt-show"></b>
+                    <span class="m" id="vt-tag"></span>
+                  </div>
+                </div>
+                <div class="vt-foot m">
+                  <span><i class="vt-led"></i>VT</span>
+                  <span class="vt-knobs"><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="vt-remote" aria-label="Remote">
+                <div class="vt-rtop">
+                  <span class="vt-eye" id="vt-eye"></span>
+                  <button class="vt-btn vt-power" id="vt-power" aria-label="Power">⏻</button>
+                </div>
+                <div class="vt-pad" id="vt-pad"></div>
+                <div class="vt-rocker">
+                  <div class="vt-ch">
+                    <button class="vt-btn" id="vt-up" aria-label="Channel up">▲</button>
+                    <div class="vt-lbl m">CH</div>
+                    <button class="vt-btn" id="vt-down" aria-label="Channel down">▼</button>
+                  </div>
+                  <div class="vt-ch">
+                    <button class="vt-btn" id="vt-last" aria-label="Previous channel">↺</button>
+                    <div class="vt-lbl m">LAST</div>
+                    <button class="vt-btn" id="vt-rand" aria-label="Random channel">?</button>
+                  </div>
+                </div>
+                <div class="vt-brand m">VEBHAV</div>
+              </div>
+            </div>
+            <ul class="vt-how m">
+              <li><b>⏻</b> turns the TV on</li>
+              <li><b>1 to 9</b> jumps to a channel</li>
+              <li><b>▲ ▼</b> flips up or down</li>
+              <li><b>↺</b> goes back to the last one</li>
+              <li><b>?</b> picks one for you</li>
+            </ul>
+          </section>
         </div>
       </div>
       <div class="view" id="v-logbook">
@@ -1030,7 +1044,7 @@
                     d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
                   />
                 </g></svg
-              ><span>Bookshelf</span></a
+              ><span>Library</span></a
             ><a href="#logbook" aria-current="page"
               ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="1.6">
@@ -1042,17 +1056,6 @@
                 </g></svg
               ><span>Logbook</span></a
             >
-            <a href="#screentime"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Screen Time</span></a
-            >
           </nav>
           <section class="oc globe-wrap">
             <div class="globe-box">
@@ -1063,117 +1066,6 @@
               <div class="globe-read m" id="globe-read"></div>
             </div>
             <div class="trips m" id="trips"></div>
-          </section>
-        </div>
-      </div>
-      <div class="view" id="v-screentime">
-        <div class="wrap">
-          <div class="ph-h">
-            <div class="kicker m">off the clock</div>
-            <h1>Screen Time</h1>
-            <p>Shows and movies I keep coming back to. Pick a channel.</p>
-          </div>
-          <nav class="sub m" aria-label="Off the clock">
-            <a href="#nature"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Nature</span></a
-            ><a href="#bookshelf"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Bookshelf</span></a
-            ><a href="#logbook"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Logbook</span></a
-            >
-            <a href="#screentime" aria-current="page"
-              ><svg class="ng" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle r="6.5" />
-                  <circle r="2" />
-                  <path
-                    d="M0-10.5v3M0 7.5v3M-10.5 0h3M7.5 0h3M-7.4-7.4l2.1 2.1M5.3 5.3l2.1 2.1M-7.4 7.4l2.1-2.1M5.3-5.3l2.1-2.1"
-                  />
-                </g></svg
-              ><span>Screen Time</span></a
-            >
-          </nav>
-          <section class="oc">
-            <div class="tvs">
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/sea.svg)">
-                  <span class="ch m">CH 01</span><b class="m">One Piece</b
-                  ><span class="m tag">anime · my #1</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/umbrella.svg)">
-                  <span class="ch m">CH 02</span><b class="m">How I Met Your Mother</b
-                  ><span class="m tag">sitcom</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/city.svg)">
-                  <span class="ch m">CH 03</span><b class="m">Suits</b
-                  ><span class="m tag">legal drama</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/sunset.svg)">
-                  <span class="ch m">CH 04</span><b class="m">Outer Banks</b
-                  ><span class="m tag">adventure</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/house.svg)">
-                  <span class="ch m">CH 05</span><b class="m">Good American Family</b
-                  ><span class="m tag">drama</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/belt.svg)">
-                  <span class="ch m">CH 06</span><b class="m">Cobra Kai</b
-                  ><span class="m tag">martial arts</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/lights.svg)">
-                  <span class="ch m">CH 07</span><b class="m">Stranger Things</b
-                  ><span class="m tag">sci-fi</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/comic.svg)">
-                  <span class="ch m">CH 08</span><b class="m">Spider-Verse</b
-                  ><span class="m tag">Miles Morales</span>
-                </div>
-              </figure>
-              <figure class="tv on">
-                <div class="screen" style="background-image: url(assets/tv/stars.svg)">
-                  <span class="ch m">CH 09</span><b class="m">Star Wars</b
-                  ><span class="m tag">saga</span>
-                </div>
-              </figure>
-            </div>
           </section>
         </div>
       </div>
@@ -1201,6 +1093,6 @@
     <script src="js/vendor/d3-geo.min.js"></script>
     <script src="js/vendor/topojson-client.min.js"></script>
     <script src="js/data.js?v=6f73146e"></script>
-    <script src="js/main.js?v=dbb37456"></script>
+    <script src="js/main.js?v=41c81383"></script>
   </body>
 </html>
